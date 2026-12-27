@@ -1,0 +1,12 @@
+name: bot-merge
+on:
+  workflow_dispatch:
+    inputs: { pr: { required: true } }
+permissions: { contents: write, pull-requests: write }
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env: { GH_TOKEN: "${{ github.token }}", PR: "${{ inputs.pr }}" }
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/pulls/$PR/merge" -f merge_method=merge
