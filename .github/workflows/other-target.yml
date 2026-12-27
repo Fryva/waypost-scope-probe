@@ -1,0 +1,17 @@
+name: other-target
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, edited]
+permissions: {}
+jobs:
+  other-target:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          HEAD: ${{ github.event.pull_request.head.sha }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          echo "definition 1 of other-target"
+          echo "GITHUB_SHA=$GITHUB_SHA GITHUB_WORKFLOW_SHA=$GITHUB_WORKFLOW_SHA attempt=$GITHUB_RUN_ATTEMPT"
+          echo "head=$HEAD base=$BASE"
